@@ -11,7 +11,6 @@ import JoinUs from './components/JoinUs';
 import SmarterCalls from './components/SmarterCalls';
 import InAction from './components/InAction';
 import RealTimeInsights from './components/RealTimeInsights';
-import Pricing from './components/Pricing';
 import Testimonials from './components/Testimonials';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
@@ -31,7 +30,6 @@ const App: React.FC = () => {
         <SmarterCalls />
         <InAction />
         <RealTimeInsights />
-        <Pricing />
         <Testimonials />
         <FAQ />
       </main>

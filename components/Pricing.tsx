@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const CheckIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-brand-cyan-500" viewBox="0 0 20 20" fill="currentColor">
@@ -6,10 +6,20 @@ const CheckIcon = () => (
     </svg>
 );
 
+const pricingData: { [key: string]: { starter: number; pro: number; period: string } } = {
+  monthly: { starter: 49, pro: 149, period: '/month' },
+  quarterly: { starter: 135, pro: 420, period: '/quarter' },
+  yearly: { starter: 499, pro: 1500, period: '/year' },
+};
+
 
 const Pricing: React.FC = () => {
+  const [billingCycle, setBillingCycle] = useState('monthly');
+
+  const currentPrices = pricingData[billingCycle];
+
   return (
-    <section className="py-20 lg:py-28">
+    <section id="pricing" className="py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900">
@@ -19,15 +29,34 @@ const Pricing: React.FC = () => {
             From startups to enterprises, choose the right AI voice solution for your team
           </p>
         </div>
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+
+        <div className="mt-8 mb-12 flex justify-center">
+          <div className="relative">
+            <select
+              value={billingCycle}
+              onChange={(e) => setBillingCycle(e.target.value)}
+              className="appearance-none w-48 text-center bg-white border border-slate-300 text-slate-700 py-3 px-4 pr-8 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-cyan-500 focus:border-transparent transition"
+              aria-label="Select billing cycle"
+            >
+              <option value="monthly">Monthly Billing</option>
+              <option value="quarterly">Quarterly Billing</option>
+              <option value="yearly">Yearly Billing</option>
+            </select>
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700">
+              <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           
           {/* Starter Plan */}
           <div className="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 h-full flex flex-col">
             <h3 className="text-2xl font-bold text-slate-800">Starter</h3>
             <p className="mt-2 text-slate-500">For small teams getting started with AI voice automation.</p>
             <p className="mt-6">
-                <span className="text-5xl font-extrabold text-slate-900">$49</span>
-                <span className="text-slate-500">/month</span>
+                <span className="text-5xl font-extrabold text-slate-900">${currentPrices.starter}</span>
+                <span className="text-slate-500">{currentPrices.period}</span>
             </p>
             <ul className="mt-8 space-y-4 text-slate-600">
                 <li className="flex items-center space-x-3"><CheckIcon /> <span>Up to 500 calls/month</span></li>
@@ -47,8 +76,8 @@ const Pricing: React.FC = () => {
             <h3 className="text-2xl font-bold text-slate-800">Pro</h3>
             <p className="mt-2 text-slate-500">For growing businesses optimizing customer engagement.</p>
             <p className="mt-6">
-                <span className="text-5xl font-extrabold text-slate-900">$149</span>
-                <span className="text-slate-500">/month</span>
+                <span className="text-5xl font-extrabold text-slate-900">${currentPrices.pro}</span>
+                <span className="text-slate-500">{currentPrices.period}</span>
             </p>
             <ul className="mt-8 space-y-4 text-slate-600">
                 <li className="flex items-center space-x-3"><CheckIcon /> <span>Up to 5,000 calls/month</span></li>

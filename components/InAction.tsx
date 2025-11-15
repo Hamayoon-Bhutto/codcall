@@ -3,7 +3,7 @@ import React from 'react';
 
 const InAction: React.FC = () => {
   return (
-    <section className="py-20 lg:py-28">
+    <section id="demo" className="py-20 lg:py-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900">

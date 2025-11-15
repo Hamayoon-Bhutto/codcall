@@ -51,7 +51,7 @@ const differences = [
 
 const WhatMakesUsDifferent: React.FC = () => {
   return (
-    <section className="pb-20 lg:pb-28">
+    <section id="differentiators" className="pb-20 lg:pb-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="p-8 md:p-12 lg:p-16 bg-gradient-to-br from-brand-cyan-50 to-blue-50 rounded-3xl shadow-inner-lg">
           <div className="text-center">

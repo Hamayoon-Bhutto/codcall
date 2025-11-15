@@ -19,7 +19,7 @@ const UseCaseCard: React.FC<UseCaseCardProps> = ({ imageUrl, title, description 
 
 const SmarterCalls: React.FC = () => {
   return (
-    <section className="pb-20 lg:pb-28 bg-slate-50">
+    <section id="use-cases" className="pb-20 lg:pb-28 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900">
